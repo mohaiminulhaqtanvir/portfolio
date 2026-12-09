@@ -1,30 +1,245 @@
-import React, {useState} from 'react';
+/// <reference types="vite/client" />
+
+import {useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
-const email='mohaiminulhaqtanvir@gmail.com';
-const projects=[
-{title:'Government Employee Management System',short:'GEMS',org:'Ministry of Public Administration',period:'2023 – Present',type:'Frontend',description:'Enterprise-wide government employee management platform. Developed frontend modules in a microservices environment, covering employee records, service workflows and administrative tools.',tags:['React','TypeScript','Bootstrap','SCSS'],modules:['Dashboard & Home','Employee Management & GO Order','Reports & Core System','Helpdesk, Support & MyDrive','Training & House Allocation','Car Loan, ACL & SSB','Calendar','Leave & Settings (ongoing)']},
-{title:'Bangladesh Ordnance Factory',short:'BOF',org:'IBCS-Primax Software (BD) Ltd',period:'2020 – 2022',type:'Full Stack',description:'Developed and maintained enterprise applications in a monolithic architecture, including business workflows, data management and report generation.',tags:['Java','Spring Boot','Angular','PostgreSQL','Jasper Reports'],modules:['Human Resource Management','Finance & Recruitment','Employee Health','Visitor Management','ICT','Enterprise reports']}
+const email = 'mohaiminulhaqtanvir@gmail.com';
+const projects = [
+  {
+    title: 'Government Employee Management System',
+    short: 'GEMS',
+    org: 'Ministry of Public Administration',
+    role: 'Junior Consultant (Software / Apps Developer)',
+    period: '2023 – Present',
+    type: 'Frontend',
+    description: 'Developed React and TypeScript modules for employee records, government orders, reporting and administrative workflows in a microservices environment.',
+    tags: ['React', 'TypeScript', 'Bootstrap', 'SCSS'],
+    modules: ['Dashboard & Home', 'Employee Management & GO Order', 'Reports & Core System', 'Helpdesk, Support & MyDrive', 'Training & House Allocation', 'Car Loan, ACL & SSB', 'Calendar', 'Leave & Settings (ongoing)'],
+  },
+  {
+    title: 'Bangladesh Ordnance Factory',
+    short: 'BOF',
+    org: 'IBCS-Primax Software (BD) Ltd',
+    role: 'Junior Programmer',
+    period: '2020 – 2022',
+    type: 'Full Stack',
+    description: 'Developed and maintained a monolithic enterprise application with HR, finance, recruitment, visitor management and reporting workflows.',
+    tags: ['Java', 'Spring Boot', 'Angular', 'PostgreSQL', 'Jasper Reports'],
+    modules: ['Human Resource Management', 'Finance & Recruitment', 'Employee Health', 'Visitor Management', 'ICT', 'Enterprise reports'],
+  },
 ];
 const skills=[['Frontend','React, Angular, TypeScript, JavaScript, HTML5, SCSS, Bootstrap'],['Backend & APIs','Java, Spring Boot, Spring MVC, Spring Security, REST APIs, JWT'],['Architecture','Microservices, Monolithic systems, Hibernate, JPA, HQL'],['Data & State','PostgreSQL, MySQL, H2, Redux Toolkit, Context API, React Hooks'],['Engineering Tools','GitHub, GitLab, Postman, Swagger, Jasper Reports'],['Development','IntelliJ IDEA, Eclipse, VS Code, Linux (Ubuntu), Windows']];
-function App(){
- const [dark,setDark]=useState(true);const [menu,setMenu]=useState(false);const [filter,setFilter]=useState('All');const [expanded,setExpanded]=useState<string[]>([]);const [copied,setCopied]=useState(false);
- const links=['About','Experience','Projects','Skills','Contact'];
- function toggle(s:string){setExpanded(v=>v.includes(s)?v.filter(x=>x!==s):[...v,s])}
- return <div className={dark?'site dark':'site light'}>
- <header><nav className="nav wrap"><a className="brand" href="#home"><span>MH</span><b>tanvir<span className="dot">.</span></b></a><button className="menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label="Toggle navigation">☰</button><div className={'navlinks '+(menu?'open':'')}>{links.map(l=><a key={l} onClick={()=>setMenu(false)} href={'#'+l.toLowerCase()}>{l}</a>)}</div><button className="theme" onClick={()=>setDark(!dark)} aria-label="Toggle color theme">{dark?'☀':'☾'}</button></nav></header>
- <main>
- <section id="home" className="hero wrap">
- <div className="herocopy"><div className="eyebrow"><span className="status"></span> SOFTWARE ENGINEER · DHAKA, BANGLADESH</div><h1>Building systems<br/>that <em>matter.</em></h1><p className="intro">Hi, I’m <strong>Md. Mohaiminul Haq.</strong> I develop scalable, reliable software for government and enterprise platforms, with a focus on modern frontend engineering and full-stack development.</p><div className="actions"><a className="btn primary" href="#projects">Explore my work</a><a className="btn outline" href="/resume.pdf" download>Download CV <span>↓</span></a></div><div className="socials"><a href="https://github.com/mohaiminulhaqtanvir" target="_blank" rel="noreferrer">GitHub</a><span>·</span><a href="https://linkedin.com/in/mohaiminul-haq-043138392" target="_blank" rel="noreferrer">LinkedIn</a><span>·</span><a href={'mailto:'+email}>Email</a></div></div>
- <div className="portrait-area"><div className="portrait-frame"><img src="/portrait.jpg" alt="Md. Mohaiminul Haq"/><div className="portrait-caption"><span>MD. MOHAIMINUL HAQ</span><small>Junior Consultant · Software / Apps Developer</small></div></div><div className="stack-badge"><span className="code-symbol">{'< />'}</span><div><b>React + TypeScript</b><small>Java · Spring Boot · APIs</small></div></div></div>
- </section>
- <div className="stats wrap"><div><strong>5+</strong><span>Years of experience</span></div><div><strong>2</strong><span>Major enterprise platforms</span></div><div><strong>Full stack</strong><span>Frontend to backend</span></div></div>
- <section className="section wrap" id="about"><div className="sectionlabel">ABOUT ME</div><div className="aboutgrid"><h2>Engineering with<br/>purpose.</h2><div><p>I am a software developer with hands-on experience delivering complex government applications. I work across React, Angular, Java Spring Boot and enterprise architecture, with particular expertise in API design, reusable components and business-critical workflows.</p><p>My approach balances clean implementation with practical outcomes: understanding requirements, collaborating with teams, delivering on time, supporting data migration and helping users adopt new systems.</p><div className="chips"><span>Enterprise systems</span><span>Government workflows</span><span>System integration</span><span>User training</span></div></div></div></section>
- <section className="section wrap" id="experience"><div className="sectionlabel">CAREER JOURNEY</div><h2>Professional experience</h2><div className="timeline">{projects.map((p,i)=><article key={p.short} className="job"><div className="jobdate">{p.period}<span>{i===0?'CURRENT ROLE':'PREVIOUS ROLE'}</span></div><div><h3>{i===0?'Junior Consultant (Software / Apps Developer)':'Junior Programmer'}</h3><div className="org">{p.org} · {p.type}</div><p>{p.description}</p><div className="chips">{p.tags.map(t=><span key={t}>{t}</span>)}</div></div></article>)}</div></section>
- <section className="section wrap" id="projects"><div className="sectionlabel">SELECTED WORK</div><div className="sectionhead"><h2>Enterprise projects</h2><div className="filters">{['All','Frontend','Full Stack'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div></div><div className="projectgrid">{projects.filter(p=>filter==='All'||p.type===filter).map((p,i)=><article className="project" key={p.short}><div className={'project-visual visual-'+p.short}><div className="mocktop"><i></i><i></i><i></i><span>{p.short} · SYSTEM OVERVIEW</span></div><div className="mockbody"><div className="mockside">{['Overview','Modules','Reports','Settings'].map(x=><span key={x}>{x}</span>)}</div><div className="mockmain"><div className="mocktitle">{p.short}</div><div className="mocktiles"><div></div><div></div><div></div></div><div className="mockchart">{[45,68,51,84,65,92,78,57,90,72].map((h,j)=><b key={j} style={{height:h+'%'}}/>)}</div><small>Illustrative system interface</small></div></div></div><div className="projectcontent"><div className="projectmeta">{p.type} · {p.period}</div><h3>{p.title}</h3><p>{p.description}</p><div className="chips">{p.tags.map(t=><span key={t}>{t}</span>)}</div><button className="detail" onClick={()=>toggle(p.short)} aria-expanded={expanded.includes(p.short)}>{expanded.includes(p.short)?'Hide modules':'View contributed modules'} <span>{expanded.includes(p.short)?'−':'+'}</span></button>{expanded.includes(p.short)&&<ul className="modules">{p.modules.map(m=><li key={m}>{m}</li>)}</ul>}</div></article>)}</div></section>
- <section className="section wrap" id="skills"><div className="sectionlabel">TECHNICAL EXPERTISE</div><h2>My engineering toolkit</h2><div className="skillgrid">{skills.map(([name,items],i)=><article key={name} className="skill"><div className="skillicon">{['⌘','{ }','▤','◈','⌁','>_'][i]}</div><h3>{name}</h3><div className="chips">{items.split(', ').map(t=><span key={t}>{t}</span>)}</div></article>)}</div></section>
- <section className="section wrap"><div className="sectionlabel">EDUCATION</div><h2>Academic background</h2><div className="education"><article><span>SEP 2026 – PRESENT</span><h3>M.Sc. in Computer Science & Engineering</h3><p>Daffodil International University</p></article><article><span>2016 – 2020</span><h3>B.Sc. in Software Engineering</h3><p>Daffodil International University · CGPA 3.32 / 4.00</p></article></div></section>
- <section className="section wrap" id="contact"><div className="contact"><div><div className="sectionlabel">GET IN TOUCH</div><h2>Let's build something<br/>meaningful.</h2><p>Interested in software engineering, enterprise projects, or professional opportunities? I'd love to hear from you.</p><a className="btn primary" href={'mailto:'+email}>Send me an email</a></div><div className="contactlinks"><span>EMAIL</span><a href={'mailto:'+email}>{email}</a><button onClick={async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);setTimeout(()=>setCopied(false),1800)}catch{setCopied(false)}}}>{copied?'Copied!':'Copy email'}</button><span>PHONE</span><a href="tel:+8801636951630">+880 1636 951630</a><span>LOCATION</span><p>Dhaka, Bangladesh</p></div></div></section>
- </main><footer className="wrap"><span>© 2026 Md. Mohaiminul Haq</span><span>Built with React & TypeScript</span><a href="#home">Back to top ↑</a></footer></div>
+const links = ['Projects', 'About', 'Experience', 'Skills', 'Contact'];
+const filters = ['All', 'Frontend', 'Full Stack'];
+const assetBase = import.meta.env.BASE_URL;
+
+function App() {
+  const [dark, setDark] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [filter, setFilter] = useState('All');
+  const [expanded, setExpanded] = useState<string[]>([]);
+  const [copyStatus, setCopyStatus] = useState('');
+
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f1827' : '#f5f7fa');
+  }, [dark]);
+
+  useEffect(() => {
+    if (!copyStatus) return;
+    const timeout = window.setTimeout(() => setCopyStatus(''), 2500);
+    return () => window.clearTimeout(timeout);
+  }, [copyStatus]);
+
+  function toggleProject(short: string) {
+    setExpanded(current => current.includes(short)
+      ? current.filter(item => item !== short)
+      : [...current, short]);
+  }
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopyStatus('Email copied.');
+    } catch {
+      setCopyStatus('Could not copy the email.');
+    }
+  }
+
+  return (
+    <div className={dark ? 'site dark' : 'site light'}>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
+        <nav className="nav wrap" aria-label="Main navigation">
+          <a className="brand" href="#home" aria-label="Mohaiminul Haq home">
+            <span className="monogram" aria-hidden="true">MH</span>
+            <span>Mohaiminul Haq</span>
+          </a>
+          <button
+            className="menu icon-button"
+            type="button"
+            onClick={() => setMenu(!menu)}
+            aria-expanded={menu}
+            aria-controls="navigation-links"
+            aria-label={menu ? 'Close navigation' : 'Open navigation'}
+          >
+            <span aria-hidden="true">{menu ? '×' : '☰'}</span>
+          </button>
+          <div className={menu ? 'navlinks open' : 'navlinks'} id="navigation-links">
+            {links.map(link => (
+              <a key={link} onClick={() => setMenu(false)} href={'#' + link.toLowerCase()}>{link}</a>
+            ))}
+          </div>
+          <button className="icon-button theme" type="button" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>
+            <span aria-hidden="true">{dark ? '☼' : '☾'}</span>
+          </button>
+        </nav>
+      </header>
+
+      <main id="main" tabIndex={-1}>
+        <section id="home" className="hero wrap">
+          <div className="hero-copy">
+            <p className="eyebrow">Software engineer <span className="separator" aria-hidden="true" /> Dhaka, Bangladesh</p>
+            <h1>Md. Mohaiminul Haq</h1>
+            <p className="intro">I build software for government and enterprise teams, with a focus on React and TypeScript interfaces, Java and Spring Boot services, and the workflows that connect them.</p>
+            <div className="actions">
+              <a className="btn primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+              <a className="btn outline" href={assetBase + 'resume.pdf'} download>Download CV <span aria-hidden="true">↓</span></a>
+            </div>
+            <div className="socials">
+              <a href="https://github.com/mohaiminulhaqtanvir" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://linkedin.com/in/mohaiminul-haq-043138392" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a href={'mailto:' + email}>Email <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure className="portrait">
+            <div className="portrait-image"><img src={assetBase + 'portrait.jpg'} alt="Md. Mohaiminul Haq" width="1086" height="1249" fetchPriority="high" /></div>
+            <figcaption>
+              <strong>Junior Consultant</strong>
+              <span>{projects[0].org}</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <div className="stats wrap">
+          <dl>
+            <div><dt>Years of experience</dt><dd>5+</dd></div>
+            <div><dt>Enterprise platforms</dt><dd>2</dd></div>
+            <div><dt>Development scope</dt><dd>Full stack</dd></div>
+          </dl>
+        </div>
+
+        <section className="section wrap" id="projects" aria-labelledby="projects-heading">
+          <p className="section-label">Selected work</p>
+          <div className="section-head">
+            <h2 id="projects-heading">Enterprise projects</h2>
+            <div className="filters" role="group" aria-label="Filter projects">
+              {filters.map(item => (
+                <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>
+              ))}
+            </div>
+          </div>
+          <div className="project-grid">
+            {projects.filter(project => filter === 'All' || project.type === filter).map(project => {
+              const isExpanded = expanded.includes(project.short);
+              return (
+                <article className="project" key={project.short}>
+                  <div className="project-overview">
+                    <span className="project-mark">{project.short}</span>
+                    <p className="project-meta">{project.type} · {project.period}</p>
+                  </div>
+                  <div className="project-content">
+                    <h3>{project.title}</h3>
+                    <p className="org">{project.org}</p>
+                    <p>{project.description}</p>
+                    <div className="chips">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                    <button className="detail" type="button" onClick={() => toggleProject(project.short)} aria-expanded={isExpanded} aria-controls={'modules-' + project.short}>
+                      {isExpanded ? 'Hide modules' : 'View contributed modules'} <span aria-hidden="true">{isExpanded ? '−' : '+'}</span>
+                    </button>
+                    <ul className="modules" id={'modules-' + project.short} hidden={!isExpanded}>
+                      {project.modules.map(module => <li key={module}>{module}</li>)}
+                    </ul>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="section wrap" id="about" aria-labelledby="about-heading">
+          <div className="about-grid">
+            <div>
+              <h2 id="about-heading">About me</h2>
+            </div>
+            <div>
+              <p>I work with stakeholders and engineering teams to turn business requirements into reusable interfaces, APIs and workflows. My projects have included both microservices and monolithic applications.</p>
+              <p>I also support data migration and user training when teams move to a new system.</p>
+              <div className="chips"><span>Enterprise systems</span><span>Government workflows</span><span>System integration</span><span>User training</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section wrap" id="experience" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Professional experience</h2>
+          <div className="timeline">
+            {projects.map((project, index) => (
+              <article key={project.short} className="job">
+                <div className="job-date">{project.period}<span>{index === 0 ? 'Current role' : 'Previous role'}</span></div>
+                <div>
+                  <h3>{project.role}</h3>
+                  <p className="org">{project.org}</p>
+                  <p className="job-project">{project.type} development · {project.title}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section wrap" id="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+          <div className="skill-grid">
+            {skills.map(([name, items]) => (
+              <article key={name} className="skill">
+                <h3>{name}</h3>
+                <div className="chips">{items.split(', ').map(item => <span key={item}>{item}</span>)}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section wrap" aria-labelledby="education-heading">
+          <h2 id="education-heading">Education</h2>
+          <div className="education">
+            <article><p className="project-meta">Sep 2026 – Present</p><h3>M.Sc. in Computer Science &amp; Engineering</h3><p>Daffodil International University</p></article>
+            <article><p className="project-meta">2016 – 2020</p><h3>B.Sc. in Software Engineering</h3><p>Daffodil International University · CGPA 3.32 / 4.00</p></article>
+          </div>
+        </section>
+
+        <section className="section wrap contact-section" id="contact" aria-labelledby="contact-heading">
+          <div className="contact">
+            <div>
+              <h2 id="contact-heading">Contact</h2>
+              <p>Get in touch about software engineering roles or enterprise projects.</p>
+              <a className="btn primary" href={'mailto:' + email}>Send an email <span aria-hidden="true">↗</span></a>
+            </div>
+            <dl className="contact-links">
+              <div>
+                <dt>Email</dt>
+                <dd><a href={'mailto:' + email}>{email}</a></dd>
+                <dd className="copy"><button type="button" onClick={copyEmail}>Copy email</button><span role="status">{copyStatus}</span></dd>
+              </div>
+              <div><dt>Phone</dt><dd><a href="tel:+8801636951630">+880 1636 951630</a></dd></div>
+              <div><dt>Location</dt><dd>Dhaka, Bangladesh</dd></div>
+            </dl>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer wrap">
+        <span>© 2026 Md. Mohaiminul Haq</span>
+        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+  );
 }
-createRoot(document.getElementById('root')!).render(<App/>);
+
+createRoot(document.getElementById('root')!).render(<App />);
